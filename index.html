@@ -1,0 +1,162 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Тренажери НМТ</title>
+<meta name="claude:search" content="Каталог посилань на тренажери для підготовки до НМТ з історії України. Учні обирають тему, відкривають тренажер і позначають пройдене, бачать прогрес і мотиваційні поради. Редактор додає, змінює та видаляє посилання прямо на сторінці. Зелено-кремовий дизайн.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<style id="css">
+/* header with progress + motivation, sticky chip nav, card grid by topic */
+:root{color-scheme:light;--bg:#FEF3D5;--card:#FFFBEF;--fg:#2C3A2C;--muted:#56644F;--accent:#415541;--on:#FEF3D5;--soft:#E4E3C0;--sage:#8A9A7B;--gold:#E0B84F;--bad:#8C2F25;--font:'Montserrat',Arial,sans-serif}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--font);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1000px;margin:auto;padding-block:32px 64px;display:flex;flex-direction:column;gap:24px}
+.top{background:var(--accent);color:var(--on);border-radius:36px;padding:32px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.top:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:#5a735a;opacity:.55;pointer-events:none}
+.top>*{position:relative;z-index:1}
+.top small{letter-spacing:3px;font-weight:600}
+h1{font-size:clamp(28px,6vw,48px);line-height:1.1;font-weight:700;margin:0;text-wrap:balance}
+.rank{font-weight:600;margin:0}
+.meter{height:14px;border-radius:99px;background:#2f402f;overflow:hidden}
+.fill{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .6s ease}
+.mot{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#34452f;border-radius:20px;padding:14px 18px}
+.mot p{margin:0;flex:1 1 240px;font-weight:500}
+.mot button{border-color:var(--on);color:var(--on)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;background:var(--bg);padding-block:10px;display:flex;flex-direction:column;gap:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chip{flex:none;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on)}
+.bar{display:flex;gap:10px;flex-wrap:wrap}
+input{font:inherit;color:var(--fg);background:var(--card);border:2px solid var(--soft);border-radius:999px;padding:12px 18px;min-width:0;box-sizing:border-box}
+#q{flex:1 1 220px}
+button,.go{font:600 15px var(--font);border-radius:999px;border:2px solid var(--accent);padding:10px 18px;cursor:pointer;background:transparent;color:var(--accent);text-decoration:none;transition:transform .15s}
+button:hover,.go:hover{transform:translateY(-2px)}
+.solid,.go{background:var(--accent);color:var(--on)}
+.danger{border-color:var(--bad);color:var(--bad)}
+:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+h2{font-size:20px;margin:0 0 12px;font-weight:600;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2 span{font-size:14px;color:var(--muted);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px}
+.card{background:var(--card);border:2px solid var(--soft);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0;transition:transform .2s,background .3s}
+.card:hover{transform:translateY(-3px)}
+.card.done{background:var(--soft);border-color:var(--sage)}
+.card h3{margin:0;font-size:17px;font-weight:600;line-height:1.35;flex:1;overflow-wrap:anywhere}
+.card.done h3:before{content:"✓ ";color:var(--accent)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.mark[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:#1f2b1f}
+.empty{color:var(--muted)}
+.modal{position:fixed;inset:0;background:#2C3A2C88;display:grid;place-items:center;padding:16px;z-index:5}
+.box{background:var(--bg);border-radius:28px;padding:24px;width:min(440px,100%);box-sizing:border-box;display:flex;flex-direction:column;gap:14px}
+.box label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.err{color:var(--bad);font-size:14px;margin:0}
+.conf{position:fixed;top:-12px;width:10px;height:14px;border-radius:3px;z-index:9;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){.conf{display:none}.fill,.card,button,.go{transition:none}}
+</style>
+<div id="root"></div>
+<script type="application/json" id="data">[{"t": "Стародавня історія України", "c": "2", "u": "https://viktorialaba95-ui.github.io/2/"}, {"t": "Русь-Україна (Київська держава)", "c": "3", "u": "https://viktorialaba95-ui.github.io/3/"}, {"t": "Королівство Руське (Галицько-Волинська держава). Монгольська навала", "c": "4", "u": "https://viktorialaba95-ui.github.io/4-/"}, {"t": "Руські удільні князівства у складі іноземних держав у другій половині XIV - перші половині XVI ст. Кримське ханство", "c": "5", "u": "https://viktorialaba95-ui.github.io/5/"}, {"t": "Українські землі у складі Речі Посполитої в другій половині XVI ст.", "c": "6", "u": "https://viktorialaba95-ui.github.io/6/"}, {"t": "Українські землі у складі Речі Посполитої в першій половині XVII ст.", "c": "7", "u": "https://viktorialaba95-ui.github.io/7/"}]</script>
+<script id="app">
+(()=>{
+let items=JSON.parse(document.getElementById('data').textContent);
+let art=null,can=false,query='',sec='',busy=false,done={};
+try{done=JSON.parse(localStorage.getItem('nmt-done')||'{}')}catch(e){}
+const E=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props||{});e.append(...kids.filter(k=>k!=null));return e};
+const root=document.getElementById('root');
+const lab=c=>/^\d+$/.test(c)?'Тема '+c:c;
+const QUOTES=['Кожен пройдений тренажер наближає тебе до високого балу.','Не треба знати все. Треба щодня знати трохи більше, ніж учора.','Історію не вчать за ніч. Її збирають по темах, як пазл.','Один тренажер на день за місяць дає тридцять закритих тем.','Помилка в тренажері це підказка, що повторити до НМТ.','Ти вже далі, ніж той, хто ще не почав.','Сьогодні одна тема, і завтра вона вже твоя.','Спокійно й регулярно. Так складають НМТ.'];
+let qi=Math.floor(Math.random()*QUOTES.length);
+const list=E('div');list.style.cssText='display:flex;flex-direction:column;gap:28px';
+const fill=E('div',{className:'fill'}),rank=E('p',{className:'rank'}),mot=E('p'),chips=E('div',{className:'chips'});
+function doc(next){
+  const S='scr'+'ipt',j=JSON.stringify(next).replace(/</g,'\\u003c');
+  const head='<title>Тренажери НМТ</title>'+[...document.querySelectorAll('meta[name^="claude:"]')].map(m=>m.outerHTML).join('')
+   +'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">'
+   +'<style id="css">'+document.getElementById('css').textContent+'</style>';
+  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body>'
+   +head+'<div id="root"></div><'+S+' type="application/json" id="data">'+j+'</'+S+'><'+S+' id="app">'+document.getElementById('app').textContent+'</'+S+'></body></html>';
+}
+async function save(next,err){
+  if(busy)return;busy=true;err.textContent='Зберігаю…';
+  try{await art.publish(doc(next));items=next;close();draw();}
+  catch(e){err.textContent=e&&e.code==='conflict'?'Сторінку щойно змінили в іншому вікні. Онови її та повтори.':'Не вдалося зберегти: '+((e&&(e.message||e.code))||'спробуй ще раз');}
+  busy=false;
+}
+let modal=null;
+function close(){modal&&modal.remove();modal=null}
+function form(i){
+  close();const it=i==null?{t:'',c:sec,u:''}:items[i];
+  const t=E('input',{id:'f-t',value:it.t,placeholder:'Напр. Дати XIX ст.'}),
+        c=E('input',{id:'f-c',value:it.c,placeholder:'Напр. 8 або Культура'}),
+        u=E('input',{id:'f-u',value:it.u,placeholder:'https://…'}),
+        err=E('p',{className:'err'});
+  c.setAttribute('list','cats');
+  const dl=E('datalist',{id:'cats'},...[...new Set(items.map(x=>x.c))].map(v=>E('option',{value:v})));
+  const ok=E('button',{className:'solid',type:'button',textContent:'Зберегти',onclick:()=>{
+    const n={t:t.value.trim(),c:c.value.trim()||'Інше',u:u.value.trim()};
+    if(!n.t){err.textContent='Напиши назву тренажера';return}
+    if(!/^https:\/\/\S+$/.test(n.u)){err.textContent='Посилання має починатися з https://';return}
+    const next=items.slice();if(i==null)next.push(n);else next[i]=n;save(next,err);}});
+  modal=E('div',{className:'modal'},E('div',{className:'box'},
+    E('h2',{textContent:i==null?'Новий тренажер':'Редагувати тренажер'}),
+    E('label',null,'Назва',t),E('label',null,'Розділ (номер теми або назва)',c,dl),E('label',null,'Посилання',u),err,
+    E('div',{className:'acts'},ok,E('button',{type:'button',textContent:'Скасувати',onclick:close}))));
+  document.body.append(modal);t.focus();
+}
+function del(i){
+  close();const err=E('p',{className:'err'});
+  modal=E('div',{className:'modal'},E('div',{className:'box'},
+    E('h2',{textContent:'Видалити «'+items[i].t+'»?'}),err,
+    E('div',{className:'acts'},E('button',{className:'danger',textContent:'Видалити',onclick:()=>save(items.filter((_,k)=>k!==i),err)}),
+      E('button',{textContent:'Скасувати',onclick:close}))));
+  document.body.append(modal);
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cols=['#E0B84F','#8A9A7B','#415541','#CDD0AE','#B9482F'];
+  for(let k=0;k<40;k++){const d=E('div',{className:'conf'});d.style.left=Math.random()*100+'vw';d.style.background=cols[k%5];d.style.animationDelay=Math.random()*.5+'s';document.body.append(d);setTimeout(()=>d.remove(),2600)}
+}
+function toggle(u){
+  const secIds=items.filter(x=>x.c===items.find(y=>y.u===u).c);
+  const was=secIds.every(x=>done[x.u]);
+  if(done[u])delete done[u];else done[u]=1;
+  try{localStorage.setItem('nmt-done',JSON.stringify(done))}catch(e){}
+  const now=secIds.every(x=>done[x.u]);
+  if(!was&&now&&secIds.length)confetti();
+  else if(done[u]&&items.every(x=>done[x.u]))confetti();
+  draw();
+}
+function draw(){
+  const total=items.length,n=items.filter(x=>done[x.u]).length,p=total?Math.round(n/total*100):0;
+  fill.style.width=p+'%';
+  rank.textContent=(n===total&&total?'Усе пройдено! Ти готова до НМТ 🎉 ':'Пройдено '+n+' з '+total+' ('+p+'%). ')+(p<34?'Ти на старті.':p<67?'Гарний темп, не зупиняйся.':p<100?'Фініш близько.':'');
+  mot.textContent=QUOTES[qi];
+  const cats=[...new Set(items.map(x=>x.c))];
+  if(sec&&!cats.includes(sec))sec='';
+  chips.textContent='';
+  [['','Усі',total],...cats.map(c=>[c,lab(c),items.filter(x=>x.c===c).length])].forEach(([c,l,k])=>
+    chips.append(E('button',{className:'chip',type:'button','aria-pressed':String(sec===c),onclick:()=>{sec=c;draw()}},l)));
+  list.textContent='';const g=new Map();
+  items.forEach((x,i)=>{if((!sec||x.c===sec)&&(x.t+' '+lab(x.c)).toLowerCase().includes(query)){if(!g.has(x.c))g.set(x.c,[]);g.get(x.c).push(i)}});
+  if(!g.size)list.append(E('p',{className:'empty',textContent:items.length?'Нічого не знайдено. Спробуй інше слово.':'Тут з’являться тренажери.'}));
+  for(const [c,ids] of g){
+    const d=items.filter(x=>x.c===c&&done[x.u]).length,all=items.filter(x=>x.c===c).length;
+    list.append(E('section',null,E('h2',{textContent:lab(c)},E('span',{textContent:d+' з '+all+' пройдено'})),E('div',{className:'grid'},...ids.map(i=>{const x=items[i];
+      return E('div',{className:'card'+(done[x.u]?' done':'')},E('h3',{textContent:x.t}),E('div',{className:'acts'},
+        /^https:\/\//.test(x.u)?E('a',{className:'go',href:x.u,target:'_blank',rel:'noopener',textContent:'Пройти →'}):E('span',{className:'empty',textContent:'Посилання ще немає'}),
+        E('button',{className:'mark',type:'button','aria-pressed':String(!!done[x.u]),textContent:done[x.u]?'Пройдено':'Позначити',onclick:()=>toggle(x.u)}),
+        can?E('button',{textContent:'Редагувати',onclick:()=>form(i)}):null,
+        can?E('button',{className:'danger',textContent:'Видалити',onclick:()=>del(i)}):null));}))));
+  }
+  add.hidden=!can;
+}
+const add=E('button',{className:'solid',textContent:'+ Додати тренажер',hidden:true,onclick:()=>form(null)});
+const q=E('input',{id:'q',type:'search',placeholder:'Знайти тренажер…',oninput:()=>{query=q.value.trim().toLowerCase();draw()}});
+root.append(E('div',{className:'wrap'},
+  E('header',{className:'top'},E('small',{textContent:'ІСТОРІЯ УКРАЇНИ'}),E('h1',{textContent:'Тренажери до НМТ'}),
+    E('div',{className:'meter'},fill),rank,
+    E('div',{className:'mot'},mot,E('button',{type:'button',textContent:'Ще порада',onclick:()=>{qi=(qi+1)%QUOTES.length;mot.textContent=QUOTES[qi]}}))),
+  E('div',{className:'nav'},chips,E('div',{className:'bar'},q,add)),list));
+draw();
+Promise.all([claude.use('artifact'),claude.use('user')]).then(async([a,u])=>{
+  art=a;can=!!a&&!!u&&await u.canEdit();draw();}).catch(()=>{});
+})();
+</script>
+
+</body></html>
